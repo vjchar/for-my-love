@@ -1,0 +1,3 @@
+Put your photos in this folder (jpg or png), then list each one in the "photos" block at the top of script.js.
+Example:  ["photos/first-date.jpg", "Our first date"],
+Tip: square-ish photos under 1 MB each load fastest.

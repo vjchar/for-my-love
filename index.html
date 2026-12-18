@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy Birthday, Alaiza</title>
+  <meta name="description" content="A birthday letter for Alaiza, written with love." />
+  <meta name="theme-color" content="#f8ebe4" />
+  <meta property="og:title" content="Happy Birthday, Alaiza" />
+  <meta property="og:description" content="A birthday letter, written just for you." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+  <!-- One shared heart shape, reused everywhere -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.4C1 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.4 2.6.2.4.6.4.8 0 .8-1.5 2.3-2.6 4.4-2.6 3.7 0 5.7 3.8 4.3 7.1C19.5 16.4 12 21 12 21z"/></symbol>
+  </svg>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <!-- ============ The envelope ============ -->
+  <section id="intro" class="intro" aria-label="A letter for Alaiza">
+    <h1 class="intro-name script">For My Love</h1>
+
+    <button id="envelope" class="envelope" type="button" aria-label="Open your letter">
+      <span class="env-back"></span>
+      <span class="env-card">
+        <span class="script">Happy birthday</span>
+      </span>
+      <span class="env-pocket"></span>
+      <span class="env-flap"></span>
+      <span class="env-seal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg>
+      </span>
+    </button>
+
+    <p class="intro-hint" id="intro-hint">Tap the seal to open</p>
+
+    <!-- Shown only before her birthday -->
+    <div class="countdown" id="countdown" hidden>
+      <p class="countdown-lead">Not yet, my love. This letter opens on your birthday.</p>
+      <div class="countdown-grid" role="timer" aria-label="Time until your birthday">
+        <div class="cd-unit"><span class="cd-num" id="cd-d">0</span><span class="cd-label">days</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-h">00</span><span class="cd-label">hours</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-m">00</span><span class="cd-label">minutes</span></div>
+        <div class="cd-unit"><span class="cd-num" id="cd-s">00</span><span class="cd-label">seconds</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Music toggle (hides itself if music.mp3 is missing) -->
+  <audio id="song" src="music.mp3" loop preload="none"></audio>
+  <button id="music-btn" class="music-btn" type="button" aria-pressed="false" aria-label="Play our song" hidden>
+    <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+
+  <main id="main" class="main" hidden>
+    <!-- ============ Hero ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="hero-title">
+        <span class="hero-line hero-small" style="--i:0">Happy birthday,</span>
+        <span class="hero-line hero-name script" style="--i:1">My Love</span>
+      </h1>
+      <p class="hero-line hero-sub" style="--i:2">December 20 is my favorite day of the year. It's the day you arrived.</p>
+      <a class="hero-line scroll-cue" style="--i:3" href="#wish">
+        Begin
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </section>
+
+    <!-- ============ Cake ============ -->
+    <section id="wish" class="wish" aria-labelledby="wish-title">
+      <h2 id="wish-title" class="section-title">Make a wish, my love</h2>
+      <p class="section-sub" id="cake-hint">Close your eyes, make your wish, then blow out every candle.</p>
+
+      <div class="cake" id="cake">
+        <div class="candles" id="candles" role="group" aria-label="Candles"></div>
+        <div class="tier tier-top"></div>
+        <div class="tier tier-bottom"></div>
+        <div class="plate"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="blow-btn" type="button">Blow out the candles</button>
+        <button class="btn btn-quiet" id="mic-btn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          Blow into the mic
+        </button>
+      </div>
+      <p class="wish-msg" id="wish-msg" aria-live="polite"></p>
+    </section>
+
+    <!-- ============ The letter (signature) ============ -->
+    <section id="letter-section" class="letter-section" aria-labelledby="letter-title">
+      <h2 id="letter-title" class="section-title">A letter, just for you</h2>
+      <article class="paper">
+        <p class="sr-only" id="letter-full"></p>
+        <div id="letter" class="letter" aria-hidden="true"></div>
+        <button class="btn btn-quiet btn-small" id="skip-btn" type="button">Show the whole letter</button>
+      </article>
+    </section>
+
+    <!-- ============ Photo memories (hidden until photos are added in script.js) ============ -->
+    <section id="memories" class="memories" aria-labelledby="memories-title" hidden>
+      <h2 id="memories-title" class="section-title">Little pieces of us</h2>
+      <p class="section-sub">Tap each photo and let it develop.</p>
+      <ul class="polaroids" id="polaroids"></ul>
+    </section>
+
+    <!-- ============ Reasons ============ -->
+    <section class="reasons-section" aria-labelledby="reasons-title">
+      <h2 id="reasons-title" class="section-title">Some of the reasons I love you</h2>
+      <p class="section-sub">Turn each one over. There are a thousand more; these are the ones that fit.</p>
+      <ul class="reasons" id="reasons"></ul>
+    </section>
+
+    <!-- ============ Love coupons ============ -->
+    <section class="coupons-section" aria-labelledby="coupons-title">
+      <h2 id="coupons-title" class="section-title">A few gifts, redeemable anytime</h2>
+      <p class="section-sub">Scratch each one side to side with your finger. Show me the coupon whenever you want to use it.</p>
+      <ul class="coupons" id="coupons"></ul>
+    </section>
+
+    <!-- ============ Open when… ============ -->
+    <section class="openwhen-section" aria-labelledby="openwhen-title">
+      <h2 id="openwhen-title" class="section-title">For the days after today</h2>
+      <p class="section-sub">Save these. Open each one only when you need it.</p>
+      <ul class="openwhen" id="openwhen"></ul>
+    </section>
+
+    <!-- ============ Closing ============ -->
+    <section class="closing" aria-labelledby="closing-title">
+      <h2 id="closing-title" class="closing-line script">Happy birthday, my love.</h2>
+      <p class="closing-sub">Here's to your best year yet, and to every year after it, together.</p>
+      <button class="btn btn-primary" id="hearts-btn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#heart"/></svg>
+        Send you a hundred hearts
+      </button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
