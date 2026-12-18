@@ -42,6 +42,14 @@ Forever and always,`,
      The section stays hidden until at least one photo is listed. Example:
        ["photos/first-date.jpg", "Our first date"],  */
   photos: [
+    // [file, caption, optional focus point "x% y%" for tall photos]
+    ["photos/763db629-a020-48bd-a5b5-e9c14c201628.jpg", "You and me, always"],
+    ["photos/3a958e67-ec60-4f2b-9b98-5d630d05e285.jpg", "My favorite view is you", "72% 68%"],
+    ["photos/7ce91f92-0185-48d5-a0a6-2694a3a3338b.jpg", "Up in the clouds with you", "80% 40%"],
+    ["photos/530b2e0a-8817-4913-9778-08eaccbd28ed.jpg", "Under the full moon", "50% 52%"],
+    ["photos/012daa56-0fa6-4333-83ce-443c63202131.jpg", "My silly girl"],
+    ["photos/b5ba670d-4205-40d9-b18d-39003111ac7c.jpg", "Caught you snacking", "50% 55%"],
+    ["photos/ee8d34bf-a435-46ff-84a8-84eec71bb589.jpg", "That look I love", "50% 32%"],
   ],
 
   coupons: [
@@ -448,7 +456,7 @@ $("#hearts-btn").addEventListener("click", (e) => {
 if (CONFIG.photos.length) {
   $("#memories").hidden = false;
   const list = $("#polaroids");
-  CONFIG.photos.forEach(([src, caption]) => {
+  CONFIG.photos.forEach(([src, caption, focus]) => {
     const li = document.createElement("li");
     const btn = document.createElement("button");
     btn.type = "button";
@@ -462,6 +470,7 @@ if (CONFIG.photos.length) {
       <span class="polaroid-caption"></span>`;
     const img = btn.querySelector("img");
     img.src = src;
+    if (focus) img.style.objectPosition = focus;
     img.alt = caption || "A photo of us";
     btn.querySelector(".polaroid-caption").textContent = caption || "";
     btn.addEventListener("click", () => btn.setAttribute("aria-pressed", "true"));
